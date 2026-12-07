@@ -1,4 +1,4 @@
-name: Build New200013 4K Video Player MAX v56 APK
+name: Build New200013 4K Video Player MAX v57 APK
 
 on:
   push:
@@ -45,13 +45,13 @@ jobs:
           exit 1
         fi
         PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-        echo "Building New200013 4K Video Player MAX v56 in: $PROJECT_DIR"
+        echo "Building New200013 4K Video Player MAX v57 in: $PROJECT_DIR"
         cd "$PROJECT_DIR"
         du -sh .
         yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
         gradle assembleDebug --no-daemon --stacktrace
 
-    - name: Collect & Verify Built APK (~200MB Target)
+    - name: Collect & Verify Built APK (~170MB Target)
       run: |
         mkdir -p out_apk
         APK_PATH=$(find . -path "*/build/outputs/apk/debug/*.apk" | head -n 1)
@@ -59,12 +59,12 @@ jobs:
           echo "ERROR: APK not generated!"
           exit 1
         fi
-        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v56.apk"
+        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v57.apk"
         ls -lh out_apk/
 
-    - name: Upload v56 MAX APK Artifact
+    - name: Upload v57 MAX APK Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: New200013-4K-Video-Player-MAX-v56-APK
+        name: New200013-4K-Video-Player-MAX-v57-APK
         path: out_apk/*.apk
         retention-days: 30
