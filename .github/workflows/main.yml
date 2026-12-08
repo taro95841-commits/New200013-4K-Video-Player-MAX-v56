@@ -1,5 +1,5 @@
-# @new200013 — NEW200013 4K VIDEO PLAYER MAX v77.0 CI/CD WORKFLOW (.github/workflows/build.yml)
-name: Build New200013 4K Video Player MAX v77 APK
+# @new200013 — NEW200013 4K VIDEO PLAYER MAX v78.0 SINGLE CI/CD WORKFLOW
+name: Build New200013 4K Video Player MAX v78 APK
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: new200013-build-${{ github.ref }}
+  group: new200013-max-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -33,12 +33,12 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Setup Gradle 8.9
+    - name: Setup Gradle 8.11.1
       uses: gradle/actions/setup-gradle@v4
       with:
-        gradle-version: '8.9'
+        gradle-version: '8.11.1'
 
-    - name: Verify Extracted Repository & Build Debug APK (API 36)
+    - name: Verify Extracted Repository (~115MB) & Build Debug APK (API 36)
       env:
         GRADLE_OPTS: "-Xmx6144m -Dorg.gradle.daemon=false"
       run: |
@@ -49,17 +49,17 @@ jobs:
           exit 1
         fi
         PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-        echo "Building New200013 4K Video Player MAX v77 in: $PROJECT_DIR (@new200013)"
+        echo "Building New200013 4K Video Player MAX v78 in: $PROJECT_DIR (@new200013)"
         cd "$PROJECT_DIR"
         du -sh .
         if [ -f "gradle/wrapper/gradle-wrapper.properties" ]; then
-          sed -i 's|gradle-[0-9.]*-all.zip|gradle-8.9-bin.zip|g' gradle/wrapper/gradle-wrapper.properties
-          sed -i 's|gradle-[0-9.]*-bin.zip|gradle-8.9-bin.zip|g' gradle/wrapper/gradle-wrapper.properties
+          sed -i 's|gradle-[0-9.]*-all.zip|gradle-8.11.1-bin.zip|g' gradle/wrapper/gradle-wrapper.properties
+          sed -i 's|gradle-[0-9.]*-bin.zip|gradle-8.11.1-bin.zip|g' gradle/wrapper/gradle-wrapper.properties
         fi
         yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
         gradle assembleDebug --no-daemon --max-workers=2 --stacktrace
 
-    - name: Collect & Verify Built APK
+    - name: Collect & Verify Built APK (~175MB Target)
       run: |
         mkdir -p out_apk
         APK_PATH=$(find . -path "*/build/outputs/apk/debug/*.apk" | head -n 1)
@@ -67,13 +67,13 @@ jobs:
           echo "ERROR: APK not generated!"
           exit 1
         fi
-        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v77.apk"
+        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v78.apk"
         ls -lh out_apk/
 
-    - name: Upload APK Artifact
+    - name: Upload v78 MAX APK Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: New200013-4K-Video-Player-MAX-v77-APK
+        name: New200013-4K-Video-Player-MAX-v78-APK
         path: out_apk/*.apk
         compression-level: 0
         retention-days: 30
