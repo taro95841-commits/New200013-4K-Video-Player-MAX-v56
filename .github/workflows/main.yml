@@ -1,5 +1,5 @@
-# @new200013 — NEW200013 4K VIDEO PLAYER MAX CI/CD WORKFLOW (.github/workflows/build.yml)
-name: Build New200013 4K Video Player MAX APK
+# @new200013 — NEW200013 4K VIDEO PLAYER MAX v76.0 CI/CD WORKFLOW (.github/workflows/build.yml)
+name: Build New200013 4K Video Player MAX v76 APK
 
 on:
   push:
@@ -38,7 +38,7 @@ jobs:
       with:
         gradle-version: '8.9'
 
-    - name: Verify Extracted Repository & Build Debug APK
+    - name: Verify Extracted Repository & Build Debug APK (API 36)
       env:
         GRADLE_OPTS: "-Xmx6144m -Dorg.gradle.daemon=false"
       run: |
@@ -49,7 +49,7 @@ jobs:
           exit 1
         fi
         PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-        echo "Building in: $PROJECT_DIR (@new200013)"
+        echo "Building New200013 4K Video Player MAX v76 in: $PROJECT_DIR (@new200013)"
         cd "$PROJECT_DIR"
         du -sh .
         if [ -f "gradle/wrapper/gradle-wrapper.properties" ]; then
@@ -67,13 +67,13 @@ jobs:
           echo "ERROR: APK not generated!"
           exit 1
         fi
-        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX.apk"
+        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v76.apk"
         ls -lh out_apk/
 
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: New200013-4K-Video-Player-MAX-APK
+        name: New200013-4K-Video-Player-MAX-v76-APK
         path: out_apk/*.apk
         compression-level: 0
         retention-days: 30
