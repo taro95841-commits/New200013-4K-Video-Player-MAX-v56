@@ -1,10 +1,13 @@
-# @new200013 — NEW200013 4K VIDEO PLAYER MAX v106.0 SINGLE CI/CD WORKFLOW
-name: Build New200013 4K Video Player MAX v106 APK
+# @new200013 — NEW200013 4K VIDEO PLAYER MAX v107.0 SINGLE CI/CD WORKFLOW
+name: Build New200013 4K Video Player MAX v107 APK
 
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -52,7 +55,7 @@ jobs:
           exit 1
         fi
         PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-        echo "Building New200013 4K Video Player MAX v106 in: $PROJECT_DIR (@new200013)"
+        echo "Building New200013 4K Video Player MAX v107 in: $PROJECT_DIR (@new200013)"
         cd "$PROJECT_DIR"
         du -sh .
         if [ -f "gradle/wrapper/gradle-wrapper.properties" ]; then
@@ -62,7 +65,7 @@ jobs:
         yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
         gradle assembleDebug --no-daemon --max-workers=2 --stacktrace
 
-    - name: Collect & Verify Built APK (~175MB Target)
+    - name: Collect & CRC-Verify Built APK (~168MB Raw / ~65MB Compressed)
       run: |
         mkdir -p out_apk
         APK_PATH=$(find . -path "*/build/outputs/apk/debug/*.apk" | head -n 1)
@@ -70,13 +73,28 @@ jobs:
           echo "ERROR: APK not generated!"
           exit 1
         fi
-        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v106.apk"
+        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v107.apk"
+        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v107.apk"
+        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v107.apk" > "out_apk/SHA256SUMS.txt"
         ls -lh out_apk/
 
-    - name: Upload v106 MAX APK Artifact
+    - name: Upload Compact Zero-CRC v107 MAX APK Artifact (~65MB Download)
       uses: actions/upload-artifact@v4
       with:
-        name: New200013-4K-Video-Player-MAX-v106-APK
-        path: out_apk/*.apk
-        compression-level: 0
+        name: New200013-4K-Video-Player-MAX-v107-APK
+        path: |
+          out_apk/New200013-4K-Video-Player-MAX-v107.apk
+          out_apk/SHA256SUMS.txt
+        compression-level: 6
         retention-days: 30
+
+    - name: Publish Direct Unwrapped APK to GitHub Releases (No ZIP Needed)
+      uses: softprops/action-gh-release@v2
+      continue-on-error: true
+      with:
+        tag_name: v107.0-max
+        name: New200013 4K Video Player MAX v107.0 (@new200013)
+        body: "Direct install-ready APK built by @new200013 CI/CD (no ZIP extraction needed)."
+        files: |
+          out_apk/New200013-4K-Video-Player-MAX-v107.apk
+          out_apk/SHA256SUMS.txt
