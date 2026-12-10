@@ -1,5 +1,5 @@
-# @new200013 — NEW200013 4K VIDEO PLAYER MAX v104.0 SINGLE CI/CD WORKFLOW
-name: Build New200013 4K Video Player MAX v104 APK
+# @new200013 — NEW200013 4K VIDEO PLAYER MAX v105.0 SINGLE CI/CD WORKFLOW
+name: Build New200013 4K Video Player MAX v105 APK
 
 on:
   push:
@@ -52,7 +52,7 @@ jobs:
           exit 1
         fi
         PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-        echo "Building New200013 4K Video Player MAX v104 in: $PROJECT_DIR (@new200013)"
+        echo "Building New200013 4K Video Player MAX v105 in: $PROJECT_DIR (@new200013)"
         cd "$PROJECT_DIR"
         du -sh .
         if [ -f "gradle/wrapper/gradle-wrapper.properties" ]; then
@@ -70,13 +70,13 @@ jobs:
           echo "ERROR: APK not generated!"
           exit 1
         fi
-        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v104.apk"
+        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v105.apk"
         ls -lh out_apk/
 
-    - name: Upload v104 MAX APK Artifact
+    - name: Upload v105 MAX APK Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: New200013-4K-Video-Player-MAX-v104-APK
+        name: New200013-4K-Video-Player-MAX-v105-APK
         path: out_apk/*.apk
         compression-level: 0
         retention-days: 30
