@@ -1,5 +1,5 @@
-# @new200013 — NEW200013 4K VIDEO PLAYER MAX v111.0 SINGLE CI/CD WORKFLOW
-name: Build New200013 4K Video Player MAX v111 APK
+# @new200013 — NEW200013 4K VIDEO PLAYER MAX v112.0 SINGLE CI/CD WORKFLOW
+name: Build New200013 4K Video Player MAX v112 APK
 
 on:
   push:
@@ -55,7 +55,7 @@ jobs:
           exit 1
         fi
         PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-        echo "Building New200013 4K Video Player MAX v111 in: $PROJECT_DIR (@new200013)"
+        echo "Building New200013 4K Video Player MAX v112 in: $PROJECT_DIR (@new200013)"
         cd "$PROJECT_DIR"
         du -sh .
         if [ -f "gradle/wrapper/gradle-wrapper.properties" ]; then
@@ -73,17 +73,17 @@ jobs:
           echo "ERROR: APK not generated!"
           exit 1
         fi
-        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v111.apk"
-        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v111.apk"
-        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v111.apk" > "out_apk/SHA256SUMS.txt"
+        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v112.apk"
+        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v112.apk"
+        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v112.apk" > "out_apk/SHA256SUMS.txt"
         ls -lh out_apk/
 
-    - name: Upload Compact Zero-CRC v111 MAX APK Artifact (~65MB Download)
+    - name: Upload Compact Zero-CRC v112 MAX APK Artifact (~65MB Download)
       uses: actions/upload-artifact@v4
       with:
-        name: New200013-4K-Video-Player-MAX-v111-APK
+        name: New200013-4K-Video-Player-MAX-v112-APK
         path: |
-          out_apk/New200013-4K-Video-Player-MAX-v111.apk
+          out_apk/New200013-4K-Video-Player-MAX-v112.apk
           out_apk/SHA256SUMS.txt
         compression-level: 6
         retention-days: 30
@@ -92,9 +92,9 @@ jobs:
       uses: softprops/action-gh-release@v2
       continue-on-error: true
       with:
-        tag_name: v111.0-max
-        name: New200013 4K Video Player MAX v111.0 (@new200013)
-        body: "Direct install-ready APK built by @new200013 CI/CD (Instant 1st-Click + Multi-Switch Safe)."
+        tag_name: v112.0-max
+        name: New200013 4K Video Player MAX v112.0 (@new200013)
+        body: "Direct install-ready APK built by @new200013 CI/CD (True Fullscreen + Instant Play)."
         files: |
-          out_apk/New200013-4K-Video-Player-MAX-v111.apk
+          out_apk/New200013-4K-Video-Player-MAX-v112.apk
           out_apk/SHA256SUMS.txt
