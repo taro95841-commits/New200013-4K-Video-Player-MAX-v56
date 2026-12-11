@@ -1,5 +1,5 @@
-# @new200013 — NEW200013 4K VIDEO PLAYER MAX v117.0 SINGLE CI/CD WORKFLOW
-name: Build New200013 4K Video Player MAX v117 APK
+# @new200013 — NEW200013 4K VIDEO PLAYER MAX v118.0 SINGLE CI/CD WORKFLOW
+name: Build New200013 4K Video Player MAX v118 APK
 
 on:
   push:
@@ -55,7 +55,7 @@ jobs:
           exit 1
         fi
         PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-        echo "Building New200013 4K Video Player MAX v117 in: $PROJECT_DIR (@new200013)"
+        echo "Building New200013 4K Video Player MAX v118 in: $PROJECT_DIR (@new200013)"
         cd "$PROJECT_DIR"
         du -sh .
         if [ -f "gradle/wrapper/gradle-wrapper.properties" ]; then
@@ -65,36 +65,36 @@ jobs:
         yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
         gradle assembleDebug --no-daemon --max-workers=2 --stacktrace
 
-    - name: Collect & CRC-Verify Built APK (~168MB Raw / ~65MB Compressed)
+    - name: Collect, Verify & Split Built APK (Zero Invalid-Block-Type)
       run: |
-        mkdir -p out_apk
+        mkdir -p out_apk out_split
         APK_PATH=$(find . -path "*/build/outputs/apk/debug/*.apk" | head -n 1)
         if [ -z "$APK_PATH" ]; then
           echo "ERROR: APK not generated!"
           exit 1
         fi
-        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v117.apk"
-        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v117.apk"
-        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v117.apk" > "out_apk/SHA256SUMS.txt"
-        ls -lh out_apk/
+        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v118.apk"
+        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v118.apk"
+        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v118.apk" > "out_apk/SHA256SUMS.txt"
+        cp "out_apk/SHA256SUMS.txt" "out_split/SHA256SUMS.txt"
+        split -b 56m -d "out_apk/New200013-4K-Video-Player-MAX-v118.apk" "out_split/New200013-v118.apk.part"
+        ls -lh out_apk/ out_split/
 
-    - name: Upload Compact Zero-CRC v117 MAX APK Artifact (~65MB Download)
+    - name: Upload Store-Mode Split APK Artifact (Zero Deflate Block Corruption)
       uses: actions/upload-artifact@v4
       with:
-        name: New200013-4K-Video-Player-MAX-v117-APK
-        path: |
-          out_apk/New200013-4K-Video-Player-MAX-v117.apk
-          out_apk/SHA256SUMS.txt
-        compression-level: 6
+        name: New200013-4K-Video-Player-MAX-v118-SPLIT
+        path: out_split/*
+        compression-level: 0
         retention-days: 30
 
     - name: Publish Direct Unwrapped APK to GitHub Releases (No ZIP Needed)
       uses: softprops/action-gh-release@v2
       continue-on-error: true
       with:
-        tag_name: v117.0-max
-        name: New200013 4K Video Player MAX v117.0 (@new200013)
-        body: "Direct install-ready APK built by @new200013 CI/CD (Direct IVLCVout Single-Surface Fix)."
+        tag_name: v118.0-max
+        name: New200013 4K Video Player MAX v118.0 (@new200013)
+        body: "Direct install-ready APK built by @new200013 CI/CD (no ZIP extraction needed)."
         files: |
-          out_apk/New200013-4K-Video-Player-MAX-v117.apk
+          out_apk/New200013-4K-Video-Player-MAX-v118.apk
           out_apk/SHA256SUMS.txt
