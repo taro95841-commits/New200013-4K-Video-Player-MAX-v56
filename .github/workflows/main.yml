@@ -1,5 +1,5 @@
-# @new200013 — NEW200013 4K VIDEO PLAYER MAX v122.0 SINGLE DIRECT APK WORKFLOW
-name: Build New200013 4K Video Player MAX v122 APK
+# @new200013 — NEW200013 4K VIDEO PLAYER MAX v125.0 SINGLE DIRECT APK WORKFLOW
+name: Build New200013 4K Video Player MAX v125 APK
 
 on:
   push:
@@ -55,7 +55,7 @@ jobs:
           exit 1
         fi
         PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-        echo "Building New200013 4K Video Player MAX v122 in: $PROJECT_DIR (@new200013)"
+        echo "Building New200013 4K Video Player MAX v125 in: $PROJECT_DIR (@new200013)"
         cd "$PROJECT_DIR"
         du -sh .
         if [ -f "gradle/wrapper/gradle-wrapper.properties" ]; then
@@ -73,18 +73,28 @@ jobs:
           echo "ERROR: APK not generated!"
           exit 1
         fi
-        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v122.apk"
-        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v122.apk"
-        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v122.apk" > "out_apk/SHA256SUMS.txt"
+        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v125.apk"
+        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v125.apk"
+        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v125.apk" > "out_apk/SHA256SUMS.txt"
         ls -lh out_apk/
+
+    - name: Upload Direct Single APK to Actions Artifacts (compression-level 0)
+      uses: actions/upload-artifact@v4
+      with:
+        name: New200013-4K-Video-Player-MAX-v125-APK
+        path: |
+          out_apk/New200013-4K-Video-Player-MAX-v125.apk
+          out_apk/SHA256SUMS.txt
+        compression-level: 0
+        retention-days: 30
 
     - name: Publish Direct Single APK to GitHub Releases (No Split, No ZIP)
       uses: softprops/action-gh-release@v2
       continue-on-error: true
       with:
-        tag_name: v122.0-max
-        name: New200013 4K Video Player MAX v122.0 (@new200013)
-        body: "Direct single install-ready APK built by @new200013 CI/CD (no split parts)."
+        tag_name: v125.0-max
+        name: New200013 4K Video Player MAX v125.0 (@new200013)
+        body: "v125.0 MAX Upgrade — 2027 Hybrid Exo+VLC TextureView + EQ/Bass DSP + Subtitles + Pro Tools v3 (@new200013)."
         files: |
-          out_apk/New200013-4K-Video-Player-MAX-v122.apk
+          out_apk/New200013-4K-Video-Player-MAX-v125.apk
           out_apk/SHA256SUMS.txt
