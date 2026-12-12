@@ -1,5 +1,5 @@
-# @new200013 — NEW200013 4K VIDEO PLAYER MAX v133.0 SINGLE DIRECT APK WORKFLOW
-name: Build New200013 4K Video Player MAX v133 APK
+# @new200013 — NEW200013 4K VIDEO PLAYER MAX v134.0 SINGLE DIRECT APK WORKFLOW
+name: Build New200013 4K Video Player MAX v134 APK
 
 on:
   push:
@@ -43,10 +43,11 @@ jobs:
       uses: gradle/actions/setup-gradle@v4
       with:
         gradle-version: '8.11.1'
+        cache-read-only: false
 
-    - name: Verify Extracted Repository (~115MB) & Build Debug APK (API 36)
+    - name: Verify Extracted Repository (~115MB) & Build Debug APK (HTTP 429 Retry)
       env:
-        GRADLE_OPTS: "-Xmx6144m -Dorg.gradle.daemon=false"
+        GRADLE_OPTS: "-Xmx6144m -Dorg.gradle.daemon=false -Dorg.gradle.internal.http.socketTimeout=60000 -Dorg.gradle.internal.http.connectionTimeout=60000"
       run: |
         SETTINGS_FILE=$(find . -maxdepth 3 -name "settings.gradle" | head -n 1)
         if [ -z "$SETTINGS_FILE" ]; then
@@ -55,7 +56,7 @@ jobs:
           exit 1
         fi
         PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-        echo "Building New200013 4K Video Player MAX v133 in: $PROJECT_DIR (@new200013)"
+        echo "Building New200013 4K Video Player MAX v134 in: $PROJECT_DIR (@new200013)"
         cd "$PROJECT_DIR"
         du -sh .
         if [ -f "gradle/wrapper/gradle-wrapper.properties" ]; then
@@ -63,7 +64,19 @@ jobs:
           sed -i 's|gradle-[0-9.]*-bin.zip|gradle-8.11.1-bin.zip|g' gradle/wrapper/gradle-wrapper.properties
         fi
         yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-        gradle assembleDebug --no-daemon --max-workers=2 --stacktrace
+
+        ATTEMPT=1
+        MAX_ATTEMPTS=4
+        until gradle assembleDebug --no-daemon --max-workers=2 --stacktrace; do
+          if [ "$ATTEMPT" -ge "$MAX_ATTEMPTS" ]; then
+            echo "ERROR: Gradle build failed after $MAX_ATTEMPTS attempts!"
+            exit 1
+          fi
+          SLEEP_SEC=$((ATTEMPT * 15))
+          echo "Gradle attempt $ATTEMPT hit rate-limit/network issue. Sleeping ${SLEEP_SEC}s before retry..."
+          sleep "$SLEEP_SEC"
+          ATTEMPT=$((ATTEMPT + 1))
+        done
 
     - name: Collect & Verify Single Direct APK (No Split)
       run: |
@@ -73,17 +86,17 @@ jobs:
           echo "ERROR: APK not generated!"
           exit 1
         fi
-        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v133.apk"
-        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v133.apk"
-        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v133.apk" > "out_apk/SHA256SUMS.txt"
+        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v134.apk"
+        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v134.apk"
+        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v134.apk" > "out_apk/SHA256SUMS.txt"
         ls -lh out_apk/
 
     - name: Upload Direct Single APK to Actions Artifacts (compression-level 0)
       uses: actions/upload-artifact@v4
       with:
-        name: New200013-4K-Video-Player-MAX-v133-APK
+        name: New200013-4K-Video-Player-MAX-v134-APK
         path: |
-          out_apk/New200013-4K-Video-Player-MAX-v133.apk
+          out_apk/New200013-4K-Video-Player-MAX-v134.apk
           out_apk/SHA256SUMS.txt
         compression-level: 0
         retention-days: 30
@@ -92,9 +105,9 @@ jobs:
       uses: softprops/action-gh-release@v2
       continue-on-error: true
       with:
-        tag_name: v133.0-max
-        name: New200013 4K Video Player MAX v133.0 (@new200013)
-        body: "v133.0 MAX — SurfaceHolder Ready-Gate (Zero 1st-Click Black) + Vivid Display True Colors + Next-Gen Smooth Bokeh Blur + Tools v3 (@new200013)."
+        tag_name: v134.0-max
+        name: New200013 4K Video Player MAX v134.0 (@new200013)
+        body: "v134.0 MAX — HTTP 429 Retry Build Fix + SurfaceHolder Ready-Gate + Vivid Display True-Color + Next-Gen Smooth Bokeh + Tools v3 (@new200013)."
         files: |
-          out_apk/New200013-4K-Video-Player-MAX-v133.apk
+          out_apk/New200013-4K-Video-Player-MAX-v134.apk
           out_apk/SHA256SUMS.txt
