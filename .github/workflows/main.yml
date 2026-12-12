@@ -1,5 +1,5 @@
-# @new200013 — NEW200013 4K VIDEO PLAYER MAX v119.0 SINGLE CI/CD WORKFLOW
-name: Build New200013 4K Video Player MAX v119 APK
+# @new200013 — NEW200013 4K VIDEO PLAYER MAX v120.0 SINGLE CI/CD WORKFLOW
+name: Build New200013 4K Video Player MAX v120 APK
 
 on:
   push:
@@ -55,7 +55,7 @@ jobs:
           exit 1
         fi
         PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-        echo "Building New200013 4K Video Player MAX v119 in: $PROJECT_DIR (@new200013)"
+        echo "Building New200013 4K Video Player MAX v120 in: $PROJECT_DIR (@new200013)"
         cd "$PROJECT_DIR"
         du -sh .
         if [ -f "gradle/wrapper/gradle-wrapper.properties" ]; then
@@ -73,17 +73,17 @@ jobs:
           echo "ERROR: APK not generated!"
           exit 1
         fi
-        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v119.apk"
-        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v119.apk"
-        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v119.apk" > "out_apk/SHA256SUMS.txt"
+        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v120.apk"
+        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v120.apk"
+        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v120.apk" > "out_apk/SHA256SUMS.txt"
         cp "out_apk/SHA256SUMS.txt" "out_split/SHA256SUMS.txt"
-        split -b 56m -d "out_apk/New200013-4K-Video-Player-MAX-v119.apk" "out_split/New200013-v119.apk.part"
+        split -b 56m -d "out_apk/New200013-4K-Video-Player-MAX-v120.apk" "out_split/New200013-v120.apk.part"
         ls -lh out_apk/ out_split/
 
     - name: Upload Store-Mode Split APK Artifact (compression-level 0)
       uses: actions/upload-artifact@v4
       with:
-        name: New200013-4K-Video-Player-MAX-v119-SPLIT
+        name: New200013-4K-Video-Player-MAX-v120-SPLIT
         path: out_split/*
         compression-level: 0
         retention-days: 30
@@ -92,9 +92,9 @@ jobs:
       uses: softprops/action-gh-release@v2
       continue-on-error: true
       with:
-        tag_name: v119.0-max
-        name: New200013 4K Video Player MAX v119.0 (@new200013)
+        tag_name: v120.0-max
+        name: New200013 4K Video Player MAX v120.0 (@new200013)
         body: "Direct install-ready APK built by @new200013 CI/CD (no ZIP extraction needed)."
         files: |
-          out_apk/New200013-4K-Video-Player-MAX-v119.apk
+          out_apk/New200013-4K-Video-Player-MAX-v120.apk
           out_apk/SHA256SUMS.txt
