@@ -1,5 +1,5 @@
-# @new200013 — NEW200013 4K VIDEO PLAYER MAX v120.0 SINGLE CI/CD WORKFLOW
-name: Build New200013 4K Video Player MAX v120 APK
+# @new200013 — NEW200013 4K VIDEO PLAYER MAX v122.0 SINGLE DIRECT APK WORKFLOW
+name: Build New200013 4K Video Player MAX v122 APK
 
 on:
   push:
@@ -55,7 +55,7 @@ jobs:
           exit 1
         fi
         PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-        echo "Building New200013 4K Video Player MAX v120 in: $PROJECT_DIR (@new200013)"
+        echo "Building New200013 4K Video Player MAX v122 in: $PROJECT_DIR (@new200013)"
         cd "$PROJECT_DIR"
         du -sh .
         if [ -f "gradle/wrapper/gradle-wrapper.properties" ]; then
@@ -65,36 +65,26 @@ jobs:
         yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
         gradle assembleDebug --no-daemon --max-workers=2 --stacktrace
 
-    - name: Collect, Verify & Split Built APK (Zero Invalid-Block-Type)
+    - name: Collect & Verify Single Direct APK (No Split)
       run: |
-        mkdir -p out_apk out_split
+        mkdir -p out_apk
         APK_PATH=$(find . -path "*/build/outputs/apk/debug/*.apk" | head -n 1)
         if [ -z "$APK_PATH" ]; then
           echo "ERROR: APK not generated!"
           exit 1
         fi
-        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v120.apk"
-        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v120.apk"
-        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v120.apk" > "out_apk/SHA256SUMS.txt"
-        cp "out_apk/SHA256SUMS.txt" "out_split/SHA256SUMS.txt"
-        split -b 56m -d "out_apk/New200013-4K-Video-Player-MAX-v120.apk" "out_split/New200013-v120.apk.part"
-        ls -lh out_apk/ out_split/
+        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v122.apk"
+        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v122.apk"
+        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v122.apk" > "out_apk/SHA256SUMS.txt"
+        ls -lh out_apk/
 
-    - name: Upload Store-Mode Split APK Artifact (compression-level 0)
-      uses: actions/upload-artifact@v4
-      with:
-        name: New200013-4K-Video-Player-MAX-v120-SPLIT
-        path: out_split/*
-        compression-level: 0
-        retention-days: 30
-
-    - name: Publish Direct Unwrapped APK to GitHub Releases (No ZIP Needed)
+    - name: Publish Direct Single APK to GitHub Releases (No Split, No ZIP)
       uses: softprops/action-gh-release@v2
       continue-on-error: true
       with:
-        tag_name: v120.0-max
-        name: New200013 4K Video Player MAX v120.0 (@new200013)
-        body: "Direct install-ready APK built by @new200013 CI/CD (no ZIP extraction needed)."
+        tag_name: v122.0-max
+        name: New200013 4K Video Player MAX v122.0 (@new200013)
+        body: "Direct single install-ready APK built by @new200013 CI/CD (no split parts)."
         files: |
-          out_apk/New200013-4K-Video-Player-MAX-v120.apk
+          out_apk/New200013-4K-Video-Player-MAX-v122.apk
           out_apk/SHA256SUMS.txt
