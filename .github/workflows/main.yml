@@ -1,5 +1,5 @@
-# @new200013 — NEW200013 4K VIDEO PLAYER MAX v126.0 SINGLE DIRECT APK WORKFLOW
-name: Build New200013 4K Video Player MAX v126 APK
+# @new200013 — NEW200013 4K VIDEO PLAYER MAX v127.0 SINGLE DIRECT APK WORKFLOW
+name: Build New200013 4K Video Player MAX v127 APK
 
 on:
   push:
@@ -55,7 +55,7 @@ jobs:
           exit 1
         fi
         PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-        echo "Building New200013 4K Video Player MAX v126 in: $PROJECT_DIR (@new200013)"
+        echo "Building New200013 4K Video Player MAX v127 in: $PROJECT_DIR (@new200013)"
         cd "$PROJECT_DIR"
         du -sh .
         if [ -f "gradle/wrapper/gradle-wrapper.properties" ]; then
@@ -73,17 +73,17 @@ jobs:
           echo "ERROR: APK not generated!"
           exit 1
         fi
-        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v126.apk"
-        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v126.apk"
-        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v126.apk" > "out_apk/SHA256SUMS.txt"
+        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v127.apk"
+        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v127.apk"
+        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v127.apk" > "out_apk/SHA256SUMS.txt"
         ls -lh out_apk/
 
     - name: Upload Direct Single APK to Actions Artifacts (compression-level 0)
       uses: actions/upload-artifact@v4
       with:
-        name: New200013-4K-Video-Player-MAX-v126-APK
+        name: New200013-4K-Video-Player-MAX-v127-APK
         path: |
-          out_apk/New200013-4K-Video-Player-MAX-v126.apk
+          out_apk/New200013-4K-Video-Player-MAX-v127.apk
           out_apk/SHA256SUMS.txt
         compression-level: 0
         retention-days: 30
@@ -92,9 +92,9 @@ jobs:
       uses: softprops/action-gh-release@v2
       continue-on-error: true
       with:
-        tag_name: v126.0-max
-        name: New200013 4K Video Player MAX v126.0 (@new200013)
-        body: "v126.0 MAX — Pure LibVLC HW+ 10B TextureView (Zero Black Screen + Zero 4K Lag + Instant Resume) (@new200013)."
+        tag_name: v127.0-max
+        name: New200013 4K Video Player MAX v127.0 (@new200013)
+        body: "v127.0 MAX — Landscape-Settled Zero 1st-Click Black Screen + GPU RenderEffect 4K HDR Quality Engine (@new200013)."
         files: |
-          out_apk/New200013-4K-Video-Player-MAX-v126.apk
+          out_apk/New200013-4K-Video-Player-MAX-v127.apk
           out_apk/SHA256SUMS.txt
