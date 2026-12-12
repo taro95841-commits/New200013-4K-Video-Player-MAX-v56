@@ -1,5 +1,5 @@
-# @new200013 — NEW200013 4K VIDEO PLAYER MAX v134.0 SINGLE DIRECT APK WORKFLOW
-name: Build New200013 4K Video Player MAX v134 APK
+# @new200013 — NEW200013 4K VIDEO PLAYER MAX v135.0 SINGLE DIRECT APK WORKFLOW
+name: Build New200013 4K Video Player MAX v135 APK
 
 on:
   push:
@@ -56,7 +56,7 @@ jobs:
           exit 1
         fi
         PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-        echo "Building New200013 4K Video Player MAX v134 in: $PROJECT_DIR (@new200013)"
+        echo "Building New200013 4K Video Player MAX v135 in: $PROJECT_DIR (@new200013)"
         cd "$PROJECT_DIR"
         du -sh .
         if [ -f "gradle/wrapper/gradle-wrapper.properties" ]; then
@@ -86,17 +86,17 @@ jobs:
           echo "ERROR: APK not generated!"
           exit 1
         fi
-        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v134.apk"
-        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v134.apk"
-        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v134.apk" > "out_apk/SHA256SUMS.txt"
+        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v135.apk"
+        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v135.apk"
+        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v135.apk" > "out_apk/SHA256SUMS.txt"
         ls -lh out_apk/
 
     - name: Upload Direct Single APK to Actions Artifacts (compression-level 0)
       uses: actions/upload-artifact@v4
       with:
-        name: New200013-4K-Video-Player-MAX-v134-APK
+        name: New200013-4K-Video-Player-MAX-v135-APK
         path: |
-          out_apk/New200013-4K-Video-Player-MAX-v134.apk
+          out_apk/New200013-4K-Video-Player-MAX-v135.apk
           out_apk/SHA256SUMS.txt
         compression-level: 0
         retention-days: 30
@@ -105,9 +105,9 @@ jobs:
       uses: softprops/action-gh-release@v2
       continue-on-error: true
       with:
-        tag_name: v134.0-max
-        name: New200013 4K Video Player MAX v134.0 (@new200013)
-        body: "v134.0 MAX — HTTP 429 Retry Build Fix + SurfaceHolder Ready-Gate + Vivid Display True-Color + Next-Gen Smooth Bokeh + Tools v3 (@new200013)."
+        tag_name: v135.0-max
+        name: New200013 4K Video Player MAX v135.0 (@new200013)
+        body: "v135.0 MAX — Zero-Crash Official VideoLAN Lifecycle + Direct Kernel PFD + Pure OLED Vivid True-Color + Next-Gen Bokeh + Tools v3 (@new200013)."
         files: |
-          out_apk/New200013-4K-Video-Player-MAX-v134.apk
+          out_apk/New200013-4K-Video-Player-MAX-v135.apk
           out_apk/SHA256SUMS.txt
