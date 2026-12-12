@@ -1,5 +1,5 @@
-# @new200013 — NEW200013 4K VIDEO PLAYER MAX v129.0 SINGLE DIRECT APK WORKFLOW
-name: Build New200013 4K Video Player MAX v129 APK
+# @new200013 — NEW200013 4K VIDEO PLAYER MAX v130.0 SINGLE DIRECT APK WORKFLOW
+name: Build New200013 4K Video Player MAX v130 APK
 
 on:
   push:
@@ -55,7 +55,7 @@ jobs:
           exit 1
         fi
         PROJECT_DIR=$(dirname "$SETTINGS_FILE")
-        echo "Building New200013 4K Video Player MAX v129 in: $PROJECT_DIR (@new200013)"
+        echo "Building New200013 4K Video Player MAX v130 in: $PROJECT_DIR (@new200013)"
         cd "$PROJECT_DIR"
         du -sh .
         if [ -f "gradle/wrapper/gradle-wrapper.properties" ]; then
@@ -73,17 +73,17 @@ jobs:
           echo "ERROR: APK not generated!"
           exit 1
         fi
-        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v129.apk"
-        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v129.apk"
-        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v129.apk" > "out_apk/SHA256SUMS.txt"
+        cp "$APK_PATH" "out_apk/New200013-4K-Video-Player-MAX-v130.apk"
+        unzip -t -q "out_apk/New200013-4K-Video-Player-MAX-v130.apk"
+        sha256sum "out_apk/New200013-4K-Video-Player-MAX-v130.apk" > "out_apk/SHA256SUMS.txt"
         ls -lh out_apk/
 
     - name: Upload Direct Single APK to Actions Artifacts (compression-level 0)
       uses: actions/upload-artifact@v4
       with:
-        name: New200013-4K-Video-Player-MAX-v129-APK
+        name: New200013-4K-Video-Player-MAX-v130-APK
         path: |
-          out_apk/New200013-4K-Video-Player-MAX-v129.apk
+          out_apk/New200013-4K-Video-Player-MAX-v130.apk
           out_apk/SHA256SUMS.txt
         compression-level: 0
         retention-days: 30
@@ -92,9 +92,9 @@ jobs:
       uses: softprops/action-gh-release@v2
       continue-on-error: true
       with:
-        tag_name: v129.0-max
-        name: New200013 4K Video Player MAX v129.0 (@new200013)
-        body: "v129.0 MAX — Official XML VLCVideoLayout Native SurfaceView + Zero RenderEffect Black Screen (@new200013)."
+        tag_name: v130.0-max
+        name: New200013 4K Video Player MAX v130.0 (@new200013)
+        body: "v130.0 MAX — Zero ANR Async Engine + Default SW 10B Multi-Core Fast Decode + Native XML SurfaceView (@new200013)."
         files: |
-          out_apk/New200013-4K-Video-Player-MAX-v129.apk
+          out_apk/New200013-4K-Video-Player-MAX-v130.apk
           out_apk/SHA256SUMS.txt
